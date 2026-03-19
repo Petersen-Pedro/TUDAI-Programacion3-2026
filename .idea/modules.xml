@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TP1_EstructurasDeDatos/TP1_EstructurasDeDatos.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TP1_EstructurasDeDatos/TP1_EstructurasDeDatos.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TUDAI-Programacion3-2026.iml" filepath="$PROJECT_DIR$/TUDAI-Programacion3-2026.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TrabajosPracticos.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TrabajosPracticos.iml" />
+    </modules>
+  </component>
+</project>
