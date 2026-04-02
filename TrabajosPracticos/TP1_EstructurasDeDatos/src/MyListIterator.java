@@ -27,4 +27,6 @@ public class MyListIterator<T>  implements Iterator<T> {
     public T get() {
         return this.putero.getInfo();
     }
+
+
 }

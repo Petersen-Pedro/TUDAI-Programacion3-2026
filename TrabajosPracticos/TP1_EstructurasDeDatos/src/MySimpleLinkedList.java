@@ -19,6 +19,24 @@ public class MySimpleLinkedList<T extends Comparable<T>> implements Iterable<T> 
         this.size++;
     }
 
+    public void insertOrderd(T info){
+        Nodo<T> nuevo = new Nodo<>(info, null);
+        if (this.first == null || this.first.getInfo().compareTo(nuevo.getInfo()) >= 0) {
+            // Si la lista esta vacia o el nuevo elemeto es meor que el primero.
+            nuevo.setNext(this.first);
+            this.first = nuevo;
+        } else {
+            Nodo<T> actual = this.first;
+            Nodo<T> aux = null;
+            while (actual != null && actual.getInfo().compareTo(info) < 0) {
+                aux = actual;
+                actual = actual.getNext();
+            }
+            nuevo.setNext(actual);
+            aux.setNext(nuevo);
+        }
+    }
+
     public T extractFrotn() {
         if (this.first == null) {
             return null;
@@ -68,5 +86,17 @@ public class MySimpleLinkedList<T extends Comparable<T>> implements Iterable<T> 
     @Override
     public Iterator<T> iterator() {
         return new MyListIterator<T>(this.first);
+    }
+
+    public T get(int index) {
+        if (index < 0 || index >= this.size){
+            throw new IndexOutOfBoundsException("index fuera de rango");
+        }
+
+        Nodo<T> actual = this.first;
+        for (int i = 0; i < index; i++) {
+            actual = actual.getNext();
+        }
+        return actual.getInfo();
     }
 }
