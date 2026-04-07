@@ -9,6 +9,7 @@ public class ArbolBinario {
         this.root = null;
     }
 
+    /// 0(1) Solo accedo al nodo especifico
     public Integer getRoot(){
         if(this.root != null){
             return this.root.getInfo();
@@ -16,6 +17,7 @@ public class ArbolBinario {
         return null;
     }
 
+    ///  O(n) ya que recorre desde la raiz hasta encontrar el valor, pudiendo llegar a recorrer la totalidad el arbol.
     public boolean hasElem(Integer x){
         if (this.root == null){
             return false;
@@ -25,6 +27,7 @@ public class ArbolBinario {
         return findElemOrdenado(x, this.root);
     }
 
+    //
     private boolean findElemOrdenado(Integer x, NodoArbol nodo){
         if (x.equals(nodo.getInfo())){
             return true;
@@ -36,10 +39,12 @@ public class ArbolBinario {
         return false;
     }
 
+    ///  O(1) Solo verifica si root es null
     public boolean idEmpty(){
         return this.root==null;
     }
 
+    ///  O(h) Recorre desde raíz hasta encontrar posición de inserción
     public void add(Integer x){
         NodoArbol nuevo = new NodoArbol(x);
         if (this.root == null){
@@ -65,6 +70,7 @@ public class ArbolBinario {
         }
     }
 
+    ///  O(h) Busca el nodo (O(h)) + operación de borrado (O(1) o O(h) en caso de dos hijos)
     public boolean delete (Integer x){
         if (this.root == null){
             return false;
@@ -73,6 +79,7 @@ public class ArbolBinario {
             return true;
         }
     }
+
 
     private NodoArbol delete(Integer x, NodoArbol nodo){
         if (x < nodo.getInfo()){ // Si X es menor que el nodo
@@ -107,11 +114,12 @@ public class ArbolBinario {
         return minXNodo;
     }
 
+    /// O(n)	Recorre todos los nodos del árbol (visita cada nodo una vez)
     public int getHeight(){
         return getHeight(this.root);
     }
     private int getHeight(NodoArbol nodo){
-        if (nodo.getLeft() == null){
+        if (nodo == null ){
             return 0;
         }
         int leftHeight = getHeight(nodo.getLeft());
@@ -120,6 +128,7 @@ public class ArbolBinario {
         return Math.max(leftHeight, rightHeight) + 1;
     }
 
+    ///  O(n)	Recorre todos los nodos en orden post
     public void printPosOrder(){
         printPosOrder(this.root);
     }
@@ -131,28 +140,31 @@ public class ArbolBinario {
         }
     }
 
+    ///  O(n)	Recorre todos
     public void printPreOrder(){
         printPreOrder(this.root);
     }
     private void printPreOrder(NodoArbol nodo){
-        if (nodo == null){
+        if (nodo != null){
             System.out.println(nodo.getInfo() + " ");
             printPosOrder(nodo.getLeft());
             printPosOrder(nodo.getRight());
         }
     }
 
+    ///  O(n)	Recorre todos
     public void printPostOrder(){
         printPostOrder(this.root);
     }
     private void printPostOrder(NodoArbol nodo){
-        if (nodo == null){
+        if (nodo != null){
             printPostOrder(nodo.getLeft());
             System.out.println(nodo.getInfo() + " ");
             printPostOrder(nodo.getRight());
         }
     }
 
+    ///  O(n)	Recorre todos
     public List<Integer> getLongestBranch() {
         List<Integer> longestBranch = new ArrayList<>();
         List<Integer> currentBranch = new ArrayList<>();
@@ -176,5 +188,68 @@ public class ArbolBinario {
         }
     }
 
+    ///  O(n)	Recorre todos
+    public List getFrontera(){
+        List<Integer> hojas = new ArrayList<>();
+        getFrontera(this.root, hojas);
+
+        return hojas;
+    }
+    private void getFrontera(NodoArbol nodo,  List<Integer> hojas){
+        if (nodo != null) {
+            if (nodo.getLeft() == null && nodo.getRight() == null) {
+                hojas.add(nodo.getInfo());
+            } else {
+                getFrontera(nodo.getLeft(), hojas);
+                getFrontera(nodo.getRight(), hojas);
+            }
+        }
+    }
+
+    ///  O(n)	Recorre todos
+    public Integer getMaxElem(){
+        if (this.root == null){
+            return -1;
+        }
+        NodoArbol nodo = this.root;
+        while (nodo.getRight() != null){
+            nodo = nodo.getRight();
+        }
+        return nodo.getInfo();
+    }
+
+    public int sumaNodsInternos(){
+        return sumaNodsInternos(this.root);
+    }
+    private int sumaNodsInternos(NodoArbol nodo){
+        int suma = 0;
+        if (nodo != null){
+            if (nodo.getLeft() != null || nodo.getRight() != null){
+                suma += nodo.getInfo();
+            }
+        }
+        return suma + sumaNodsInternos(nodo.getLeft()) + sumaNodsInternos(nodo.getRight());
+    }
+
+    /// Hojas matores que K
+    public List hojasMayoresK(int k){
+        List<Integer> hojasMayyores = new ArrayList<>();
+        hojasMayoresK(k, this.root, hojasMayyores);
+        return hojasMayyores;
+    }
+    private void hojasMayoresK(int k, NodoArbol nodo, List<Integer> hojasMayyores){
+        if (nodo != null){
+            if ((nodo.getLeft() == null && nodo.getRight() == null) && nodo.getInfo() > k ) {
+                hojasMayyores.add(nodo.getInfo());
+            } else {
+                if (nodo.getLeft() != null && nodo.getLeft().getInfo() > k){
+                    hojasMayoresK(k, nodo.getLeft(), hojasMayyores);
+                }
+                if (nodo.getRight() != null && nodo.getRight().getInfo() > k){
+                    hojasMayoresK(k, nodo.getRight(), hojasMayyores);
+                }
+            }
+        }
+    }
 
 }
