@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TP1_EstructurasDeDatos/TP1_EstructurasDeDatos.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TP1_EstructurasDeDatos/TP1_EstructurasDeDatos.iml" />
       <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TP2_Arboles/TP2_Arboles.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TP2_Arboles/TP2_Arboles.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TP4_Grafos/TP4_Grafos.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TP4_Grafos/TP4_Grafos.iml" />
       <module fileurl="file://$PROJECT_DIR$/TUDAI-Programacion3-2026.iml" filepath="$PROJECT_DIR$/TUDAI-Programacion3-2026.iml" />
       <module fileurl="file://$PROJECT_DIR$/TrabajosPracticos/TrabajosPracticos.iml" filepath="$PROJECT_DIR$/TrabajosPracticos/TrabajosPracticos.iml" />
     </modules>
