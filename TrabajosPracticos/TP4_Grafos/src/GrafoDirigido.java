@@ -140,8 +140,11 @@ public class GrafoDirigido<T> implements Grafo<T> {
 
     @Override
     public Iterator<Arco<T>> obtenerArcos(int verticeId) {
-        // TODO Auto-generated method stub
-        return null;
+        LinkedList<Arco<T>> arcos = new LinkedList<>();
+        for (LinkedList<Arco<T>> listaAdyacencia : vertices.values()){
+            arcos.addAll(listaAdyacencia);
+        }
+        return arcos.iterator();
     }
 
 }
